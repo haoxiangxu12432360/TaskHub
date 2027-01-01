@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskHub</title>
+  <!-- 引入样式 -->
+  <link rel="stylesheet" href="style.css">
+  <!-- 引入脚本：defer 表示等 HTML 全部读完再执行，这样 JS 一定找得到页面上的元素 -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>TaskHub</h1>
+      <!-- 这行字由 app.js 更新，比如"还有 3 项没完成，其中 1 项紧急" -->
+      <p id="summary">按截止时间自动排优先级</p>
+    </header>
+
+    <!-- 添加任务的表单 -->
+    <form id="task-form">
+      <input id="task-title" type="text" placeholder="要做什么？" required>
+
+      <div class="form-row">
+        <label for="task-due">截止</label>
+        <input id="task-due" type="datetime-local">
+
+        <label for="task-type">类型</label>
+        <select id="task-type">
+          <option value="homework">作业</option>
+          <option value="exam">考试</option>
+          <option value="admin">事务</option>
+        </select>
+
+        <button type="submit">添加</button>
+      </div>
+    </form>
+
+    <!-- 任务列表：里面的每一项都由 app.js 根据数据生成 -->
+    <ul id="task-list"></ul>
+
+    <!-- 没有任务时显示 -->
+    <p id="empty-message">还没有任务，在上面写下第一件要做的事吧。</p>
+
+    <footer>
+      <div class="hint">
+        <p>双击任务名可以修改。</p>
+        <p>P1：24 小时内截止或已逾期 · P2：3 天内截止 · P3：更晚或没有截止时间</p>
+      </div>
+      <button id="clear-done" type="button" hidden>清除已完成</button>
+    </footer>
+  </main>
+</body>
+</html>

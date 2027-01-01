@@ -1,0 +1,280 @@
+// SCSS 就是"能用变量和嵌套的 CSS"，Vite 打包时会自动把它转成普通 CSS
+
+// ========== 颜色变量：改这里一处，全站跟着变 ==========
+$blue: #2563eb;
+$blue-dark: #1d4ed8;
+$red: #ef4444;
+$orange: #f59e0b;
+$sky: #3b82f6;
+$gray: #9ca3af;
+$gray-text: #6b7280;
+$border: #d1d5db;
+$shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+// ========== 基础设置 ==========
+
+// 宽高把内边距和边框也算进去，布局更好算
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+// 整个应用居中，最宽 640px
+.app {
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+#summary {
+  margin: 6px 0 20px;
+  color: $gray-text;
+}
+
+// ========== 按钮（通用样式） ==========
+
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: $blue;
+  color: white;
+  cursor: pointer;
+
+  // & 代表外面那一层，这里就是 button:hover
+  &:hover {
+    background: $blue-dark;
+  }
+}
+
+// ========== 添加任务的表单 ==========
+
+#task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: $shadow;
+
+  // 嵌套：相当于 #task-form input 和 #task-form select
+  input,
+  select {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid $border;
+    border-radius: 8px;
+    background: white;
+
+    // 被选中时边框变蓝
+    &:focus {
+      outline: none;
+      border-color: $blue;
+    }
+  }
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap; // 窗口窄的时候自动换行
+  align-items: center;
+  gap: 8px;
+
+  label {
+    color: $gray-text;
+    font-size: 14px;
+  }
+
+  // 把"添加"按钮推到最右边
+  button {
+    margin-left: auto;
+  }
+}
+
+// 出错提示
+.error {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: $red;
+}
+
+// ========== 任务列表 ==========
+
+#task-list {
+  list-style: none; // 去掉默认的小圆点
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+// 每个任务是一张卡片
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 12px;
+  border-left: 5px solid $gray; // 左边的色条，颜色跟着优先级变
+  box-shadow: $shadow;
+
+  // 优先级颜色：P1 红、P2 橙、P3 蓝。左边色条和 P1/P2/P3 小标签一起变
+  &.p1 {
+    border-left-color: $red;
+    .badge { background: $red; }
+  }
+
+  &.p2 {
+    border-left-color: $orange;
+    .badge { background: $orange; }
+  }
+
+  &.p3 {
+    border-left-color: $sky;
+    .badge { background: $sky; }
+  }
+
+  // 已完成：整张卡片变淡，任务名划线
+  &.done {
+    opacity: 0.55;
+
+    .title {
+      text-decoration: line-through;
+    }
+  }
+}
+
+.toggle {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: $blue;
+}
+
+// 中间部分占满剩下的宽度
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  display: block;
+  font-size: 16px;
+  overflow-wrap: anywhere; // 很长的英文也能换行
+  cursor: text;
+}
+
+// 第二行：优先级、类型、截止时间
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: $gray-text;
+}
+
+// 小圆角标签
+.badge,
+.tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.badge {
+  color: white;
+  font-weight: 600;
+  background: $gray;
+}
+
+// 类型标签：每种类型一个颜色
+.tag {
+  &.homework { background: #eef2ff; color: #4338ca; }
+  &.exam     { background: #fdf4ff; color: #a21caf; }
+  &.admin    { background: #ecfdf5; color: #047857; }
+}
+
+// 已经逾期的截止时间：标红加粗
+.due.overdue {
+  color: $red;
+  font-weight: 600;
+}
+
+// 删除按钮：平时是灰字，鼠标移上去变红
+.delete {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  background: transparent;
+  color: $gray;
+
+  &:hover {
+    background: #fef2f2;
+    color: $red;
+  }
+}
+
+// 双击任务名后出现的编辑框
+.edit {
+  width: 100%;
+  font: inherit;
+  padding: 4px 8px;
+  border: 1px solid $blue;
+  border-radius: 6px;
+  outline: none;
+}
+
+// ========== 空列表提示和底部 ==========
+
+#empty-message {
+  margin: 40px 0;
+  text-align: center;
+  color: $gray;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: 13px;
+  color: $gray-text;
+}
+
+.hint p {
+  margin: 0 0 4px;
+}
+
+#clear-done {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  background: transparent;
+  color: $gray-text;
+  border: 1px solid $border;
+
+  &:hover {
+    background: white;
+    color: $red;
+    border-color: $red;
+  }
+}
